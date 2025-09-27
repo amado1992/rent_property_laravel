@@ -1,0 +1,13 @@
+{
+    "name": "CompanyAnnex",
+    "alias": "companyannex",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CompanyAnnex\\Providers\\CompanyAnnexServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

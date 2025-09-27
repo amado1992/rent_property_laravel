@@ -1,0 +1,42 @@
+{
+    "name": "ozorrilla/laravel-ireportparser",
+    "description": "Simple report generator for php using the jrxml generated in the ireport design tool",
+    "keywords": ["report", "php", "laravel", "ireport", "pdf"],
+    "license": "MIT",
+    "type": "library",
+    "authors": [],
+    "minimum-stability": "dev",
+    "require": {
+        "php": "^7.1.3",
+        "setasign/fpdf": "^1.8"
+    },
+    "autoload": {
+        "classmap": [],
+        "psr-4": {
+            "Ozorrilla\\LaravelIReportParser\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ozorrilla\\IReportParser\\Providers\\IReportParserProvider"
+            ],
+            "aliases": {
+                "IReportParser": "Ozorrilla\\IReportParser\\Facades\\IReportParser"
+            }
+        }
+    },
+    "require-dev": {},
+    "scripts": {
+        "post-update-cmd": [
+            "composer dump-autoload -o",
+            "php artisan clear-compiled",
+            "php artisan optimize"
+        ],
+        "post-install-cmd": [
+            "composer dump-autoload -o",
+            "php artisan clear-compiled",
+            "php artisan optimize"
+        ]
+    }
+}

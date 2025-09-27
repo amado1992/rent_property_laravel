@@ -1,0 +1,13 @@
+{
+    "name": "Remission",
+    "alias": "remission",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Remission\\Providers\\RemissionServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

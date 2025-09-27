@@ -1,0 +1,58 @@
+/**
+     * @param $MODEL_NAME$Request $request
+     * @return JsonResponse
+     *
+     * @OA\Post (
+     *     path="/v1/$module/$MODEL_NAME_PLURAL_CAMEL$",
+     *     summary="Add a new $MODEL_NAME$.",
+     *     tags={"$MODEL_NAME_PLURAL$"},
+     *     description="Add a new $MODEL_NAME$.",
+     *     operationId="store$MODEL_NAME$",
+     *     @OA\RequestBody (
+     *          description="$MODEL_NAME$ object that needs to be added to the store.",
+     *          required=true,
+     *          @OA\JsonContent (ref="#/components/schemas/Create$MODEL_NAME$")
+     *     ),
+     *     @OA\Response (
+     *          response=201,
+     *          description="Successful operation",
+     *          @OA\JsonContent (
+     *              type="object",
+     *              @OA\Property (
+     *                  property="data",
+     *                  ref ="#/components/schemas/$MODEL_NAME$Dto"
+     *              ),
+     *              @OA\Property (
+     *                  property="message",
+     *                  type="string"
+     *              ),
+     *              @OA\Property (
+     *                  property="success",
+     *                  type="boolean"
+     *              )
+     *          )
+     *     ),
+     *     @OA\Response (
+     *          response=401,
+     *          description="Unauthorized action."
+     *     ),
+     *     @OA\Response (
+     *          response=403,
+     *          description="Forbidden action.",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     @OA\Response (
+     *          response=422,
+     *          description="Validation errors",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     @OA\Response (
+     *          response=500,
+     *          description="Internal server Error",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     security={
+     *          {"Bearer": {}}
+     *     }
+     * )
+     */

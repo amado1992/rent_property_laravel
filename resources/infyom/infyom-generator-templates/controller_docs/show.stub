@@ -1,0 +1,60 @@
+/**
+     * @param int $id
+     * @return JsonResponse
+     *
+     * @OA\Get (
+     *     path="/v1/$module/$MODEL_NAME_PLURAL_CAMEL$/{id}",
+     *     summary="Get a $MODEL_NAME$.",
+     *     tags={"$MODEL_NAME_PLURAL$"},
+     *     description="Get a $MODEL_NAME$.",
+     *     operationId="show$MODEL_NAME$",
+     *     @OA\Parameter (
+     *          name="id",
+     *          description="Id of $MODEL_NAME$",
+     *          in="path",
+     *          required=true,
+     *          @OA\Schema (type="integer")
+     *     ),
+     *     @OA\Response (
+     *          response=200,
+     *          description="Successful operation",
+     *          @OA\JsonContent (
+     *              type="object",
+     *              @OA\Property (
+     *                  property="data",
+     *                  ref="#/components/schemas/$MODEL_NAME$Dto"
+     *              ),
+     *              @OA\Property (
+     *                  property="message",
+     *                  type="string"
+     *              ),
+     *              @OA\Property (
+     *                  property="success",
+     *                  type="boolean"
+     *              )
+     *          )
+     *     ),
+     *     @OA\Response (
+     *          response=401,
+     *          description="Unauthorized action."
+     *     ),
+     *     @OA\Response (
+     *          response=403,
+     *          description="Forbidden action.",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     @OA\Response (
+     *          response=404,
+     *          description="Page, Route or Model not found",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     @OA\Response (
+     *          response=500,
+     *          description="Internal Server Error",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     security={
+     *          {"Bearer": {}}
+     *     }
+     * )
+     */

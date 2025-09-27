@@ -1,0 +1,13 @@
+{
+    "name": "Proprietary",
+    "alias": "proprietary",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Proprietary\\Providers\\ProprietaryServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

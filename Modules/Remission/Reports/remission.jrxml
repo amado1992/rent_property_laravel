@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="remission" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="64eef9c2-692f-4a53-8334-4def2e4f14af">
+	<property name="ireport.zoom" value="3.1384283767210683"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="88"/>
+	<parameter name="LOGO" class="java.lang.String"/>
+	<parameter name="CELLPHONE" class="java.lang.String"/>
+	<parameter name="WEBSITE" class="java.lang.String"/>
+	<parameter name="NUMBER" class="java.lang.String"/>
+	<parameter name="DATE" class="java.lang.String"/>
+	<parameter name="ADDRESS" class="java.lang.String"/>
+	<parameter name="LOCATION" class="java.lang.String"/>
+	<parameter name="RECEIVES" class="java.lang.String"/>
+	<parameter name="OBSERVATIONS" class="java.lang.String"/>
+	<parameter name="WATERMARK" class="java.lang.String"/>
+	<field name="departure" class="java.lang.String"/>
+	<field name="amount_piece" class="java.lang.String"/>
+	<field name="amount_kilograms" class="java.lang.String"/>
+	<field name="description" class="java.lang.String"/>
+	<field name="observations" class="java.lang.String"/>
+	<background>
+		<band height="802">
+			<image>
+				<reportElement x="0" y="114" width="555" height="375" uuid="c89c41cc-4690-4069-bc96-b91aa82fbc7f"/>
+				<imageExpression><![CDATA[$P{WATERMARK}]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="218" splitType="Stretch">
+			<image>
+				<reportElement x="19" y="4" width="96" height="89" uuid="8d8bb44d-f302-42fd-843e-843e4234d11d"/>
+				<imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="183" y="30" width="174" height="18" forecolor="#CCCCCC" uuid="f5b2675e-f664-40bb-9a88-cd0130fc0d91"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Remisión]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="364" y="30" width="174" height="30" uuid="39de962c-8da0-4d54-a8bc-1ffe3b42e353"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="364" y="45" width="174" height="1" forecolor="#000000" uuid="fedc033e-197a-45c3-9db9-cf56b57d2711"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<rectangle>
+				<reportElement mode="Opaque" x="364" y="30" width="64" height="15" backcolor="#CCCCCC" uuid="655f8a38-60ae-4480-aafd-7278b8df2d28"/>
+				<graphicElement>
+					<pen lineWidth="0.0" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="377" y="31" width="50" height="12" backcolor="#CCCCCC" uuid="a8dc640f-9ed5-40b8-ab84-7766f99a91d9"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Número:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="31" y="203" width="364" height="1" forecolor="#CCCCCC" uuid="b9c1604b-2c06-4e8c-aa27-d1565aeeadf7"/>
+			</line>
+			<textField>
+				<reportElement mode="Opaque" x="31" y="193" width="92" height="10" backcolor="#CCCCCC" uuid="4d6976cc-3ce6-4306-9bd0-6258b3245b45"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="7" isBold="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[PRODUCTOS]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Opaque" x="31" y="206" width="483" height="12" backcolor="#CCCCCC" uuid="95b123d5-9530-4ad0-9d6f-5094f6901691"/>
+				<graphicElement>
+					<pen lineWidth="0.0" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="37" y="206" width="66" height="10" uuid="91395623-9105-4562-8cc8-e544d1474790"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Partida]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="211" y="206" width="303" height="10" uuid="9ad514a2-f33d-48df-b3b9-eb336b2415ef"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[           Descripción]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="103" y="206" width="53" height="10" uuid="2d70cc51-60ef-44b1-9e23-f7c10382d380"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cant. Pza]]></text>
+			</staticText>
+			<line>
+				<reportElement x="103" y="206" width="1" height="12" uuid="cdb3f9c5-9661-4ed4-b3ce-bfa3a64eb899"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="210" y="206" width="1" height="12" uuid="1ed0d182-d76a-4784-a302-8b922f6c7b11"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<rectangle>
+				<reportElement mode="Opaque" x="364" y="45" width="64" height="15" backcolor="#CCCCCC" uuid="12f57f76-3a33-497a-a18a-211616365bcb"/>
+				<graphicElement>
+					<pen lineWidth="0.0" lineStyle="Solid"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="377" y="46" width="50" height="12" backcolor="#CCCCCC" uuid="f13aaecd-746f-4e5d-971e-4a13bd9a182c"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="10" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Fecha:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="428" y="31" width="109" height="12" uuid="7940281d-990a-4298-bcb0-eefa30dea568"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="428" y="46" width="109" height="12" uuid="d658917d-6cd2-4113-a478-4efefe143c37"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DATE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="13" y="107" width="522" height="12" uuid="bccabedd-0e54-408f-a549-1636bfdde180"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9" isBold="true" isItalic="true" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[ENTREGAR MATERIAL EN]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="13" y="121" width="522" height="12" uuid="5375b717-959a-4a3e-afb3-6ef0a05eedb3"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9" isBold="false" isItalic="false" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Dirección: $P{ADDRESS}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="13" y="135" width="522" height="12" uuid="2d4a1404-76bd-4b2c-9cb8-70390fef39b8"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9" isBold="false" isItalic="false" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Ubicación: $P{LOCATION}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="13" y="149" width="522" height="12" uuid="73989e71-4fa5-4c22-997b-6ffb91114c05"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9" isBold="false" isItalic="false" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Recibe: $P{RECEIVES}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="156" y="206" width="54" height="10" uuid="4106a975-2ef6-440b-989b-e1adcd61a081"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cant. Kg]]></text>
+			</staticText>
+			<line>
+				<reportElement x="155" y="206" width="1" height="12" uuid="88ec9540-76b4-4e38-9873-b927dee7d960"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="12">
+			<printWhenExpression><![CDATA[$evaluate = $this->PageNo() != 1 && $this->exist('title');]]></printWhenExpression>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="23">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="211" y="1" width="304" height="11" uuid="e58e0d57-29c6-4c56-971f-98d6ed1a34b8"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="31" y="1" width="72" height="11" uuid="b23f3847-fca3-4f03-96a8-4329858c5f11"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{departure}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="103" y="1" width="53" height="11" uuid="f18de824-1864-4c84-bcff-e5a2c372bb83"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{amount_piece}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="31" y="12" width="484" height="9" uuid="df2cfbe5-1401-4294-bea3-571c33d0d520"/>
+				<textElement textAlignment="Justified" verticalAlignment="Bottom">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Observaciones: $F{observations}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="156" y="1" width="54" height="11" uuid="ea3b6b23-f889-46a9-b045-86fa21630588"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{amount_kilograms}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="14">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="2" width="555" height="10" uuid="72afbe0a-c664-4a6a-967e-a16a2d096ea1"/>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{WEBSITE} / $P{CELLPHONE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="30">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="13" y="18" width="522" height="12" uuid="932109a4-59d3-471c-ad0a-12dad1431777"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{OBSERVATIONS}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="13" y="6" width="522" height="12" uuid="38f340d7-c2c2-4e5b-88ab-edc3f1f64111"/>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9" isBold="true" isItalic="false" isUnderline="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[Observaciones]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

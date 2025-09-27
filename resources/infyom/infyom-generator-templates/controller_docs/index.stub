@@ -1,0 +1,49 @@
+/**
+     * @param Request $request
+     * @return JsonResponse
+     *
+     * @OA\Get (
+     *     path="/v1/$module/$MODEL_NAME_PLURAL_CAMEL$",
+     *     summary="Get the list of $MODEL_NAME_PLURAL$.",
+     *     tags={"$MODEL_NAME_PLURAL$"},
+     *     description="Get the list of $MODEL_NAME_PLURAL$.",
+     *     operationId="index$MODEL_NAME$",
+     *     @OA\Response (
+     *          response=200,
+     *          description="Successful operation",
+     *          @OA\JsonContent (
+     *              type="object",
+     *              @OA\Property (
+     *                  property="data",
+     *                  type="array",
+     *                  @OA\Items (ref ="#/components/schemas/$MODEL_NAME$Dto")
+     *              ),
+     *              @OA\Property (
+     *                  property="message",
+     *                  type="string"
+     *              ),
+     *              @OA\Property (
+     *                  property="success",
+     *                  type="boolean"
+     *              )
+     *          )
+     *     ),
+     *     @OA\Response (
+     *          response=401,
+     *          description="Unauthorized action."
+     *     ),
+     *     @OA\Response (
+     *          response=403,
+     *          description="Forbidden action.",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     @OA\Response (
+     *          response=500,
+     *          description="Internal Server Error",
+     *          @OA\JsonContent (ref ="#/components/schemas/Error")
+     *     ),
+     *     security={
+     *          {"Bearer": {}}
+     *     }
+     * )
+     */

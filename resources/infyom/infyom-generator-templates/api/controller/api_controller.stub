@@ -1,0 +1,140 @@
+<?php
+
+namespace $NAMESPACE_API_CONTROLLER$;
+
+use $NAMESPACE_API_REQUEST$\$MODEL_NAME$Request;
+use $NAMESPACE_MODEL$\$MODEL_NAME$;
+use $NAMESPACE_REPOSITORY$\$MODEL_NAME$Repository;
+use Illuminate\Http\Request;
+use Modules\Common\Http\Controllers\Api\CommonController;
+use Illuminate\Http\JsonResponse;
+
+$DOC_CONTROLLER$
+class $MODEL_NAME$Controller extends CommonController
+{
+    /**
+     * @var $MODEL_NAME$Repository
+     */
+    private $$MODEL_NAME_CAMEL$Repository;
+
+    public function __construct($MODEL_NAME$Repository $$MODEL_NAME_CAMEL$Repo)
+    {
+        $this->$MODEL_NAME_CAMEL$Repository = $$MODEL_NAME_CAMEL$Repo;
+    }
+
+    $DOC_INDEX$
+    public function index(Request $request)
+    {
+        try {
+            $$MODEL_NAME_PLURAL_CAMEL$ = $this->$MODEL_NAME_CAMEL$Repository->all();
+
+            $results = [];
+            foreach ($$MODEL_NAME_PLURAL_CAMEL$ as $value)
+                $results[] = new $MODEL_NAME_HUMAN$Dto($value);
+
+            return $this->sendResponse($results, __('common::msgs.el_models_retrieved_successfully', [
+                'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 2)
+            ]));
+        } catch (Exception $exception) {
+            return $this->sendError('Internal Server Error', ['errors' => [
+                'unknown' => __('common::msgs.msg_error_contact_the_administrator')
+            ]], 500);
+        }
+    }
+
+    $DOC_STORE$
+    public function store($MODEL_NAME$Request $request)
+    {
+        try {
+            $input = $request->all();
+
+            $$MODEL_NAME_CAMEL$ = $this->$MODEL_NAME_CAMEL$Repository->createEntity($input);
+
+            return $this->sendResponse(new $MODEL_NAME_HUMAN$Dto($$MODEL_NAME_CAMEL$), __('common::msgs.el_model_saved_successfully', [
+                'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+            ]), 201);
+        } catch (Exception $exception) {
+            return $this->sendError('Internal Server Error', ['errors' => [
+                'unknown' => __('common::msgs.msg_error_contact_the_administrator')
+            ]], 500);
+        }
+    }
+
+    $DOC_SHOW$
+    public function show($id)
+    {
+        try {
+            $$MODEL_NAME_CAMEL$ = $this->$MODEL_NAME_CAMEL$Repository->find($id);
+
+            if (empty($$MODEL_NAME_CAMEL$)) {
+                return $this->sendError('Not Found', ['errors' => [
+                    'not_found' => __('common::msgs.el_model_not_found', [
+                        'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+                    ])
+                ]]);
+            }
+
+            return $this->sendResponse(new $MODEL_NAME_HUMAN$Dto($$MODEL_NAME_CAMEL$), __('common::msgs.el_model_retrieved_successfully', [
+                'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+            ]));
+        } catch (Exception $exception) {
+            return $this->sendError('Internal Server Error', ['errors' => [
+                'unknown' => __('common::msgs.msg_error_contact_the_administrator')
+            ]], 500);
+        }
+    }
+
+    $DOC_UPDATE$
+    public function update($id, $MODEL_NAME$Request $request)
+    {
+        try {
+            $input = $request->all();
+
+            $$MODEL_NAME_CAMEL$ = $this->$MODEL_NAME_CAMEL$Repository->find($id);
+
+            if (empty($$MODEL_NAME_CAMEL$)) {
+                return $this->sendError('Not Found', ['errors' => [
+                    'not_found' => __('common::msgs.el_model_not_found', [
+                        'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+                    ])
+                ]]);
+            }
+
+            $$MODEL_NAME_CAMEL$ = $this->$MODEL_NAME_CAMEL$Repository->updateEntity($input, $id);
+
+            return $this->sendResponse(new $MODEL_NAME_HUMAN$Dto($$MODEL_NAME_CAMEL$), __('common::msgs.el_model_updated_successfully', [
+                'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+            ]));
+        } catch (Exception $exception) {
+            return $this->sendError('Internal Server Error', ['errors' => [
+                'unknown' => __('common::msgs.msg_error_contact_the_administrator')
+            ]], 500);
+        }
+    }
+
+    $DOC_DESTROY$
+    public function destroy($id)
+    {
+        try {
+            $$MODEL_NAME_CAMEL$ = $this->$MODEL_NAME_CAMEL$Repository->find($id);
+
+            if (empty($$MODEL_NAME_CAMEL$)) {
+                return $this->sendError('Not Found', ['errors' => [
+                    'not_found' => __('common::msgs.el_model_not_found', [
+                        'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+                    ])
+                ]]);
+            }
+
+            $$MODEL_NAME_CAMEL$->delete();
+
+            return $this->sendSuccess(__('common::msgs.el_model_deleted_successfully', [
+                'model' => trans_choice('$module::msgs.label_$MODEL_NAME_HUMAN$', 1)
+            ]));
+        } catch (Exception $exception) {
+            return $this->sendError('Internal Server Error', ['errors' => [
+                'unknown' => __('common::msgs.msg_error_contact_the_administrator')
+            ]], 500);
+        }
+    }
+}
